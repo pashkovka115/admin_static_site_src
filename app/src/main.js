@@ -1,0 +1,128 @@
+const Editor = require('./editor');
+const Vue = require('vue/dist/vue.common.dev');
+const axios = require('axios/dist/browser/axios.cjs');
+const VueAxios = require('vue-axios/dist/vue-axios.common.min.js');
+const UIkit = require('uikit');
+
+Vue.use(VueAxios, axios);
+window.editor = new Editor();
+
+
+window.vue = new Vue({
+    el: '#app',
+    data: {
+        page: 'index.html',
+        showLoader: true,
+        pageList: [],
+        backupList: [],
+        meta:{
+            title:'',
+            keywords:'',
+            description:''
+        },
+        auth: false,
+        password: '',
+        loginError: false,
+    },
+    methods: {
+        onBtnSave() {
+            this.showLoader = true;
+
+            window.editor.save(
+                () => {
+                    this.loadBackupList();
+                    this.showLoader = false;
+                    UIkit.notification({message: 'Успешно сохранено.', pos: 'top-center', status: 'success'});
+                },
+                () => {
+                    this.showLoader = false;
+                    UIkit.notification({message: 'Ошибка сохранения', pos: 'top-center', status: 'danger'});
+                }
+            );
+        },
+        openPage(page) {
+            this.page = page;
+            this.loadBackupList();
+            this.showLoader = true;
+            window.editor.open(page, () => {
+                this.showLoader = false;
+                this.meta = window.editor.metaEditor.getMeta();
+            });
+        },
+        loadBackupList() {
+            this.axios
+                .get('./api/backup.json.php') // todo:
+                .then((res) => {
+                    this.backupList = JSON.parse(res.data).filter((backup) => {
+                        return (backup.page === this.page);
+                    });
+                })
+        },
+        restoreBackup(backup) {
+            UIkit.modal
+                .confirm('Вы действительно хотите востановить страницу из этой копии? Все не сохранённые данные будут удалены!',
+                    {labels: {ok: 'Восстановить', cancel: 'Отмена'}})
+                .then(() => {
+                    this.showLoader = true;
+                    return this.axios.post('./api/restoreBackup.php', {'page': this.page, 'file': backup.file});
+                })
+                .then(() => {
+                    this.openPage(this.page);
+                });
+        },
+        applayMeta(){
+            window.editor.metaEditor.setMeta(this.meta.title, this.meta.keywords, this.meta.description);
+        },
+        enableLoader(){
+            this.showLoader = true;
+        },
+        disableLoader(){
+            this.showLoader = false;
+        },
+        errorNotification(msg){
+            UIkit.notification({message: msg, pos: 'top-center', status: 'danger'});
+        },
+        login(){
+            if (this.password.length > 5){
+                this.axios
+                    .post('./api/login.php', {'password': this.password})
+                    .then((res)=>{
+                        if (res.data.auth === true){
+                            this.auth = true;
+                            this.start();
+                        }else {
+                            this.loginError = true;
+                        }
+                    })
+            }else {
+                this.loginError = true;
+            }
+        },
+        logout(){
+            this.axios
+                .get('./api/logout.php')
+                .then(()=>{
+                    window.location.replace('/');
+                })
+        },
+        start(){
+            this.openPage(this.page);
+            this.axios
+                .get('./api/pageList.php')
+                .then((res) => {
+                    this.pageList = res.data;
+                });
+            this.loadBackupList();
+        }
+    },
+    created() {
+        this.axios
+            .get('./api/checkAuth.php')
+            .then((res) => {
+                if (res.data.auth === true){
+                    this.auth = res.data.auth;
+                    this.start();
+                }
+            });
+    }
+});
