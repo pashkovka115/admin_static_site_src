@@ -14,8 +14,8 @@ const dist = 'D:\\OSPanel\\home\\vue-admin.loc\\admin';
 
 
 function copy_html() {
-    return src('./app/src/index.html')
-        .pipe(dest(dist))
+    return src('./app/src/editorfile.html')
+        .pipe(dest(dist + '/../'))
 }
 
 exports.copy_html = copy_html;

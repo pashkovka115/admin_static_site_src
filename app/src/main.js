@@ -51,7 +51,7 @@ window.vue = new Vue({
         },
         loadBackupList() {
             this.axios
-                .get('./api/backup.json.php') // todo:
+                .get('./admin/api/backup.json.php') // todo:
                 .then((res) => {
                     this.backupList = JSON.parse(res.data).filter((backup) => {
                         return (backup.page === this.page);
@@ -64,7 +64,7 @@ window.vue = new Vue({
                     {labels: {ok: 'Восстановить', cancel: 'Отмена'}})
                 .then(() => {
                     this.showLoader = true;
-                    return this.axios.post('./api/restoreBackup.php', {'page': this.page, 'file': backup.file});
+                    return this.axios.post('./admin/api/restoreBackup.php', {'page': this.page, 'file': backup.file});
                 })
                 .then(() => {
                     this.openPage(this.page);
@@ -85,7 +85,7 @@ window.vue = new Vue({
         login(){
             if (this.password.length > 5){
                 this.axios
-                    .post('./api/login.php', {'password': this.password})
+                    .post('./admin/api/login.php', {'password': this.password})
                     .then((res)=>{
                         if (res.data.auth === true){
                             this.auth = true;
@@ -100,7 +100,7 @@ window.vue = new Vue({
         },
         logout(){
             this.axios
-                .get('./api/logout.php')
+                .get('./admin/api/logout.php')
                 .then(()=>{
                     window.location.replace('/');
                 })
@@ -108,7 +108,7 @@ window.vue = new Vue({
         start(){
             this.openPage(this.page);
             this.axios
-                .get('./api/pageList.php')
+                .get('./admin/api/pageList.php')
                 .then((res) => {
                     this.pageList = res.data;
                 });
@@ -117,7 +117,7 @@ window.vue = new Vue({
     },
     created() {
         this.axios
-            .get('./api/checkAuth.php')
+            .get('./admin/api/checkAuth.php')
             .then((res) => {
                 if (res.data.auth === true){
                     this.auth = res.data.auth;
