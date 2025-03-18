@@ -1,11 +1,12 @@
 <?php
+namespace Engine;
 
 class File
 {
     /**
      * Путь к редактируемым файлам. Корневая директория.
      */
-    const PATH_DOCUMENT_ROOT = '../../../';
+    const PATH_DOCUMENT_ROOT = '../../';
 
     /**
      * @param bool $full_path Указан полный путь или только имя файла. По умолчанию только имя файла.

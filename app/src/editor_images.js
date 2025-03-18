@@ -19,7 +19,7 @@ module.exports = class EditorImages {
                 let formData = new FormData();
                 formData.append('image', this.imgUploader.files[0]);
                 axios
-                    .post('./admin/api/uploadImage.php', formData, {
+                    .post('./admin/api/image@upload', formData, {
                         headers: {
                             "Content-type": "multipart/form-data"
                         }
