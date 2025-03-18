@@ -7,7 +7,6 @@ module.exports = class EditorImages {
 
         this.element.addEventListener('click', () => this.onClick());
         this.imgUploader = document.querySelector('#img-upload');
-        // console.log(this.element, this.imgUploader, '======')
     }
 
     onClick() {

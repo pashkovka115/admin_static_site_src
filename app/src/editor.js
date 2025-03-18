@@ -17,7 +17,7 @@ module.exports = class Editor {
     open(page, cb) {
         this.currentPage = page;
 
-        axios.get('../' + page + "?rnd=" + Math.floor(Math.random() * 100000000000000))
+        axios.get('./admin/api/page@getPage' + "?page=" + page + "&rnd=" + Math.floor(Math.random() * 100000000000000))
             .then((res) => DOMHelper.parseStrToDom(res.data))
             .then(DOMHelper.wrapTextNodes)
             .then(DOMHelper.wrapImages)
@@ -27,13 +27,13 @@ module.exports = class Editor {
             })
             .then(DOMHelper.serializeDomToStr)
             .then((html) => {axios.post('./admin/api/page@saveTempPage', {html})})
-            .then(()=>{
-                new Promise(resolve => setTimeout(resolve, 2000));
-            })
-            .then(() => this.iframe.load('./admin/api/page@getTmpPage'))
-            .then((html) => {axios.post('./admin/api/page@deleteTempPage')})
+            .then(() => this.iframe.load('./admin/api/page@getTempPage'))
             .then(() => this.enableEditing())
             .then(() => this.injectStyle())
+            .then((html) => {
+                new Promise(resolve => setTimeout(resolve, 2000));
+                axios.post('./admin/api/page@deleteTempPage');
+            })
             .then(cb);
     }
 

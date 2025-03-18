@@ -5,6 +5,7 @@ import VueAxios from "vue-axios/dist/vue-axios.common.min.js";
 import UIkit from 'uikit';
 
 window.editor = new Editor();
+// window.vue = Vue;
 
 
 const App = {
@@ -64,7 +65,6 @@ const App = {
                 .then(() => {
                     this.showLoader = true;
                     return this.axios.post('./admin/api/backup@restore', {'page': this.page, 'file': backup.file});
-                    // return this.axios.post('./admin/api/restoreBackup.php', {'page': this.page, 'file': backup.file});
                 })
                 .then(() => {
                     this.openPage(this.page);
@@ -85,7 +85,6 @@ const App = {
         login(){
             if (this.password.length > 5){
                 this.axios
-                    // .post('./admin/api/login.php', {'password': this.password})
                     .post('./admin/api/auth@login', {'password': this.password})
                     .then((res)=>{
                         if (res.data.auth === true){
@@ -101,7 +100,6 @@ const App = {
         },
         logout(){
             this.axios
-                // .get('./admin/api/logout.php')
                 .get('./admin/api/auth@logout')
                 .then(()=>{
                     window.location.replace('/');
@@ -110,7 +108,6 @@ const App = {
         start(){
             this.openPage(this.page);
             this.axios
-                // .get('./admin/api/pageList.php')
                 .get('./admin/api/page@index')
                 .then((res) => {
                     this.pageList = res.data;
@@ -120,7 +117,6 @@ const App = {
     },
     created() {
         this.axios
-            // .get('./admin/api/checkAuth.php')
             .get('./admin/api/auth@check')
             .then((res) => {
                 if (res.data.auth === true){
@@ -133,5 +129,6 @@ const App = {
 
 const app = createApp(App);
 app.use(VueAxios, axios);
-// app.provide("axios", app.config.globalProperties.axios);
-app.mount('#app');
+
+const vm = app.mount('#app');
+window.vue = vm;
