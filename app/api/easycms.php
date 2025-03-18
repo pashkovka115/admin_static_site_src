@@ -30,10 +30,8 @@ if (isset($sp_query[1])){
 
 
 spl_autoload_register(function ($class){
-//    var_dump($class);
+    $class = str_replace('/', '\\', $class);
     if (file_exists(ucfirst($class) . '.php')){
-        include ucfirst($class) . '.php';
-    }elseif (file_exists(ucfirst($class) . '.php')){
         include ucfirst($class) . '.php';
     }
 });

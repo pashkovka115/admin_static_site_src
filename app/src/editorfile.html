@@ -17,18 +17,14 @@
 
 <iframe src=""></iframe>
 <input id="img-upload" type="file" accept="image/*" style="display: none">
-<script>
-    // const iframe = document.querySelector('iframe');
-    // iframe.setAttribute('src', '../index.html?rnd=' + Math.floor(Math.random() * 100000000000000));
-</script>
 
 <div id="app">
    <div class="panel" v-if="auth"> <!-- todo: Странно, но должно работать "!auth". Надо разобраться. -->
-        <div>
+        <div class="left">
             <button class="uk-button uk-button-primary" uk-toggle="target: #modal-open">Открыть</button>
             <button class="uk-button uk-button-primary" uk-toggle="target: #modal-meta">Редактор META</button>
         </div>
-        <div>
+        <div class="right">
             <button class="uk-button uk-button-primary" uk-toggle="target: #modal-save">Опубликовать</button>
             <button class="uk-button uk-button-primary btn-down"><b>V</b></button>
             <div uk-dropdown dropdown>

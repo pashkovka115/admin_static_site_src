@@ -24,6 +24,12 @@ iframe{
   height: calc($panel_height - 26px);
   border-bottom: solid 1px #000000;
 
+  .left{
+    button{
+      margin-right: 5px;
+    }
+  }
+
   .btn-down{
     margin-left: -5px;
     padding: 0 15px;

@@ -75,7 +75,7 @@ function build_sass_prod() {
 exports.build_sass_prod = build_sass_prod;
 
 function watching() {
-    watch(['./app/src/index.html'], copy_html);
+    watch(['./app/src/editorfile.html'], copy_html);
     watch(['./app/api/**/*.*'], copy_api);
     watch(['./app/assets/**/*.*'], copy_assets);
     watch(['./app/src/**/*.js'], build_js);
