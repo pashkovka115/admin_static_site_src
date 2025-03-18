@@ -1,16 +1,15 @@
-const Editor = require('./editor');
-const Vue = require('vue/dist/vue.common.dev');
-const axios = require('axios/dist/browser/axios.cjs');
-const VueAxios = require('vue-axios/dist/vue-axios.common.min.js');
-const UIkit = require('uikit');
+import Editor from './editor';
+import { createApp } from "vue";
+import axios from "axios/dist/browser/axios.cjs";
+import VueAxios from "vue-axios/dist/vue-axios.common.min.js";
+import UIkit from 'uikit';
 
-Vue.use(VueAxios, axios);
 window.editor = new Editor();
 
 
-window.vue = new Vue({
-    el: '#app',
-    data: {
+const App = {
+    // el: '#app',
+    data: () => ({
         page: 'index.html',
         showLoader: true,
         pageList: [],
@@ -23,7 +22,7 @@ window.vue = new Vue({
         auth: false,
         password: '',
         loginError: false,
-    },
+    }),
     methods: {
         onBtnSave() {
             this.showLoader = true;
@@ -125,4 +124,9 @@ window.vue = new Vue({
                 }
             });
     }
-});
+};
+
+const app = createApp(App);
+app.use(VueAxios, axios);
+// app.provide("axios", app.config.globalProperties.axios);
+app.mount('#app');
