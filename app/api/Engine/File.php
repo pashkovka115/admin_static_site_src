@@ -15,10 +15,13 @@ class File
     public function listHTML(bool $full_path = false)
     {
         $prepend_files = [];
-        $files = glob(self::PATH_DOCUMENT_ROOT . '*.html');
+        $files = glob(self::PATH_DOCUMENT_ROOT . '[!_-]*.html');
 
         if (!$full_path){
             foreach ($files as $file){
+                if (basename($file) == 'editorfile.html'){
+                    continue;
+                }
                 $prepend_files[] = basename($file);
             }
             return $prepend_files;

@@ -27,6 +27,9 @@ module.exports = class Editor {
             })
             .then(DOMHelper.serializeDomToStr)
             .then((html) => {axios.post('./admin/api/page@saveTempPage', {html})})
+            .then(()=>{
+                new Promise(resolve => setTimeout(resolve, 2000));
+            })
             .then(() => this.iframe.load('./admin/api/page@getTmpPage'))
             .then((html) => {axios.post('./admin/api/page@deleteTempPage')})
             .then(() => this.enableEditing())

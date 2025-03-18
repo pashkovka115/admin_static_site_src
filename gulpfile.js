@@ -21,7 +21,7 @@ function copy_html() {
 exports.copy_html = copy_html;
 
 function copy_api() {
-    return src(['./app/api/**/**.*', './app/api/**/.*'])
+    return src(['./app/api/**/**.*', './app/api/**/.*', '!./app/api/old/**/**'])
         .pipe(dest(dist + "/api"))
 }
 
