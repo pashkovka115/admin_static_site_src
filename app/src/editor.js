@@ -26,10 +26,9 @@ module.exports = class Editor {
                 return dom;
             })
             .then(DOMHelper.serializeDomToStr)
-            .then((html) => {axios.post('./admin/api/saveTempPage.php', {html})})
-            .then(() => this.iframe.load('./admin/api/new/getTmpPage.php')) // todo: надо перегрузить настоящий файл вместо временного
-            // .then(() => this.iframe.load('../temp_temp_temp.html')) // todo: надо перегрузить настоящий файл вместо временного
-            .then((html) => {axios.post('./admin/api/deleteTempPage.php')}) // todo раскоментировать
+            .then((html) => {axios.post('./admin/api/page@saveTempPage', {html})})
+            .then(() => this.iframe.load('./admin/api/page@getTmpPage'))
+            .then((html) => {axios.post('./admin/api/page@deleteTempPage')})
             .then(() => this.enableEditing())
             .then(() => this.injectStyle())
             .then(cb);
@@ -76,9 +75,8 @@ module.exports = class Editor {
         DOMHelper.unwrapImages(newDom);
         const html = DOMHelper.serializeDomToStr(newDom);
         axios
-            .post('./admin/api/savePage.php', {pagename: this.currentPage, html})
+            .post('./admin/api/page@savePage', {pagename: this.currentPage, html})
             .then(onSuccess)
             .catch(onError);
-        //this.open(this.currentPage); // todo удалить
     }
 }
