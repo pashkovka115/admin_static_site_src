@@ -1,0 +1,139 @@
+@use "sass:meta";
+@use "../fonts/fonts";
+// тк мы к ним обращаемся везде ниже
+@use "./utils/vars";
+@use "./utils/reset";
+@use "common/grid";
+
+#easycms_panel {
+  line-height: vars.$mainLineHeight;
+  font-size: vars.$mainFontSize;
+  color: vars.$mainFontColor;
+  font-family: vars.$mainFont;
+  font-weight: vars.$mainFontWeight;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0 0 5px 0;
+  padding: 0;
+  background-color: #f7f7f7;
+
+  .wrapper_panel{
+    left: 0;
+    top: 0;
+    height: vars.$panelHeight;
+    width: 100%;
+    border-width: 0;
+  }
+
+  *,
+  *:before,
+  *:after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    border: 1px solid vars.$border-base;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ul,
+  li {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  footer, // Также footer, если footer без секции
+  section,
+  .section {
+    position: relative;
+    padding: 40px 0;
+    @media screen and (max-width: vars.$desktopWidth) {
+      padding: 36px 0;
+    }
+    @media screen and (max-width: vars.$desktopWidth) {
+      padding: 28px 0;
+    }
+    @media screen and (max-width: vars.$desktopWidth) {
+      padding: 20px 0;
+    }
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0 auto;
+  }
+
+  .wrapper-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 70vh;
+    margin-top: 80px; // if header is fixed do mt: headerHeight
+  }
+
+  .container {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    width: 100%;
+    max-width: vars.$lgDesktopWidth;
+    @media screen and (max-width: vars.$lgDesktopWidth) {
+      padding: 0 16px;
+    }
+    @media screen and (max-width: vars.$smDesktopWidth) {
+      max-width: vars.$tableWidth;
+    }
+    @media screen and (max-width: vars.$tableWidth) {
+      max-width: vars.$smTableWidth;
+    }
+    @media screen and (max-width: vars.$smTableWidth) {
+      max-width: vars.$phoneWidth;
+    }
+    @media screen and (max-width: vars.$phoneWidth) {
+      max-width: vars.$smPhoneWidth;
+    }
+  }
+
+  .container-fluid {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    width: 100%;
+
+    & .row {
+      margin-right: 0;
+      margin-left: 0;
+      margin-bottom: 16px;
+      padding: 8px;
+    }
+  }
+
+  .view-sm {
+    max-width: 700px;
+
+    &.isCenter {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+@include meta.load-css('common/_common');
+@include meta.load-css('helpers/_helpers');

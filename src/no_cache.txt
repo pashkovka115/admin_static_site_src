@@ -1,0 +1,10 @@
+<meta http-equiv="Cache-Control" content="no-store">
+
+
+Разрешения для iframe
+<meta http-equiv="X-Frame-Options" content="allow-from localhost" />
+
+SAMEORIGIN -           Разрешает рендеринг документа, при открытии во фрейме - только с того же домена.
+DENY -                 Запрет рендеринг документа внутри фрейма.
+ALLOW-FROM domain.ru - Разрешен рендеринг, если внешний документ с указанного домена domain.ru
+                        (не поддерживается в Firefox и Safari).

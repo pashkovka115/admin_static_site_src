@@ -1,0 +1,47 @@
+#easycms_panel {
+
+  /* Сброс стилей списка */
+  .menu nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Стилизация элементов списка */
+  .menu nav li {
+    margin-right: 20px;
+  }
+
+  /* Стилизация ссылок */
+  .menu nav a {
+    text-decoration: none;
+    color: #333;
+  }
+
+  /* Стилизация ссылок при наведении */
+  .menu nav a:hover {
+    color: #007bff;
+  }
+
+  /* Скрытие выпадающего меню */
+  ul ul.dropdown {
+    display: none;
+    flex-direction: column;
+  }
+
+  /* Позиционирование выпадающего меню */
+  .menu nav li:hover .dropdown {
+    display: flex;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+  }
+
+  /* Стилизация элементов выпадающего меню */
+  .dropdown li {
+    margin-bottom: 10px;
+  }
+}

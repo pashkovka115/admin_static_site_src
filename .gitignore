@@ -1,9 +1,12 @@
 /*
 
-!gulpfile.js
+!/src
 !package.json
 !package-lock.json
 !.gitignore
 !README.md
-
-!/app/
+!.htaccess
+!favicon.png
+!vite.config.js
+!.babelrc
+!.browserslistrc

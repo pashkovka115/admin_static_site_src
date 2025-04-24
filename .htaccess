@@ -1,0 +1,16 @@
+Header add Content-Security-Policy "frame-ancestors 'self' http://localhost:5173 http://localhost:4173"
+#Header add Access-Control-Allow-Origin: "*"
+#Header add Access-Control-Allow-Methods: POST, GET, OPTIONS
+
+#Header add Access-Control-Allow-Origin 'http://localhost:5173'
+#Header add Access-Control-Allow-Headers 'Content-Type:multipart/form-data'
+#Header add Access-Control-Allow-Methods: POST, GET, OPTIONS
+
+#<IfModule mod_headers.c>
+#  Header set Access-Control-Allow-Origin "*"
+#</IfModule>
+
+#Header add Access-Control-Allow-Origin "*",
+#Header add Access-Control-Allow-Credentials "true",
+#Header add Access-Control-Allow-Methods "GET,HEAD,OPTIONS,POST,PUT",
+#Header add Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"

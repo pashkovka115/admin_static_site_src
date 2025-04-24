@@ -1,0 +1,28 @@
+#easycms_panel {
+  // ul
+  .list-group {
+    max-width: 400px;
+  }
+
+  // ul
+  .list-group-flush {
+    border-radius: 0;
+    flex-direction: column !important;
+  }
+
+  // li
+  .list-group-item {
+    position: relative;
+    display: block;
+    padding: 0.5rem 1rem;
+    color: #212529;
+    text-decoration: none;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+  }
+
+  // li
+  .list-group-flush > .list-group-item {
+    border-width: 0 0 1px;
+  }
+}
