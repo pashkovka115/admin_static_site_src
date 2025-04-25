@@ -52,7 +52,7 @@ export default {
     },
     logout() {
       const settings = this.$settings
-      const url = settings.home_url + settings + '/admin/api/auth@logout'
+      const url = settings.home_url + '/admin/api/auth@logout'
       this.axios
           .get(url)
           .then(() => {
@@ -62,7 +62,7 @@ export default {
   },
   created() {
     const settings = this.$settings
-    const url = settings.home_url + settings + '/admin/api/auth@check'
+    const url = settings.home_url + '/admin/api/auth@check'
 
     this.axios({
       method: 'get',
