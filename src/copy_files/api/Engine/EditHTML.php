@@ -118,7 +118,7 @@ class EditHTML
 
                         if (strlen($child->getNode()->nodeValue) > 0) {
                             $i++;
-                            $txe = new Element('text-editor', $child->getNode()->nodeValue, ['nodeid' => $i, 'contenteditable' => "true"]);
+                            $txe = new Element('text-editor', $child->getNode()->nodeValue, ['nodeid' => $i, 'contenteditable' => "false"]);
                             $child->replace($txe);
                         }
                     }

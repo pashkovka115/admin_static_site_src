@@ -38,6 +38,7 @@
               <RestoreBackup ref="backupComponent"/>
               <NormalizeLinks ref="normalizeLinksComponent"/>
               <EditorMeta ref="editorMetaComponent"/>
+              <Auth ref="auth"/>
 
             </div>
           </div>
@@ -45,6 +46,9 @@
             <ul class="navbar-list">
               <li class="navbar-item" v-for="link in links" :key="link.alias">
                 <a class="navbar-link" :href="link.url" :target="link.target">{{ link.title }}</a>
+              </li>
+              <li>
+                <button class="btn btnGreen btnSm" @click="logout">Выйти</button>
               </li>
             </ul>
           </div>
@@ -61,10 +65,11 @@ import NormalizeLinks from "@/js/components/helpers/NormalizeLinks.vue";
 import ImageUpload from "@/js/components/pages/ImageUpload.vue";
 import RestoreBackup from "@/js/components/helpers/RestoreBackup.vue";
 import EditorMeta from "@/js/components/helpers/EditorMeta.vue";
+import Auth from "@/js/components/Auth.vue";
 
 export default {
   name: "App",
-  components: {EditorMeta, ListPages, NormalizeLinks, RestoreBackup, ImageUpload},
+  components: {Auth, EditorMeta, ListPages, NormalizeLinks, RestoreBackup, ImageUpload},
   data() {
     return {
       title: this.$settings.title,
@@ -88,6 +93,9 @@ export default {
     },
     normalizeLinks(){
       this.$refs.normalizeLinksComponent.normalizeLinks()
+    },
+    logout(){
+      this.$refs.auth.logout()
     }
   },
   mounted() {

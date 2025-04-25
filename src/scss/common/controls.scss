@@ -22,4 +22,8 @@
   textarea {
     width: 100%;
   }
+
+  & .login-error{
+    color: red;
+  }
 }
