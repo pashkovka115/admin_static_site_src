@@ -1,5 +1,5 @@
 <template>
-  <button class="btn btnGreen btnSm" @click="normalizeLinks">Отремонтировать ссылки</button>
+<!--  <button class="btn btnGreen btnSm" @click="normalizeLinks">Отремонтировать ссылки</button>-->
 </template>
 
 <script>

@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-define('DEBUG', false);
+define('DEBUG', true);
 
 
 $query = basename($_SERVER['REQUEST_URI']);

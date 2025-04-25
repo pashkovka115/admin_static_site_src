@@ -1,7 +1,5 @@
 <template>
-<div>
   <input id="img-upload" type="file" accept="image/*" style="display: none">
-</div>
 </template>
 
 <script>

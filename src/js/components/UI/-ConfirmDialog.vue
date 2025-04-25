@@ -1,7 +1,19 @@
 <template>
   <BaseModal title="Вы хотите...?" v-if="showConfirm" @close="showConfirm = false">
     <template v-slot:body>
-      You confirm?
+
+      <div id="modal-save" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+          <h2 class="uk-modal-title">Сохранение</h2>
+          <p>Вы действитель хотите сохранить и опубликовать изменения?</p>
+          <p class="uk-text-right">
+            <button class="uk-button uk-button-default uk-modal-close" type="button">Отменить</button>
+            <button class="uk-button uk-button-primary uk-modal-close" type="button" @click="">Сохранить
+            </button>
+          </p>
+        </div>
+      </div>
+
     </template>
   </BaseModal>
 </template>

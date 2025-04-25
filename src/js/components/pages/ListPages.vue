@@ -1,15 +1,16 @@
 <template>
-  <button class="btn btnPrimary btnSm" @click="loadListPages">Выбрать страницу</button>
-  &nbsp;
-  <button class="btn btnDanger btnSm" @click="savePage">Сохранить</button>
+<!--  <button class="btn btnPrimary btnSm" @click="loadListPages">Выбрать страницу</button>-->
+<!--  &nbsp;-->
+<!--  <button class="btn btnDanger btnSm" @click="savePage">Сохранить</button>-->
 
   <BaseModal title="Список файлов для редактирования" v-show="showListPages" @close="showListPages = false">
     <template v-slot:body>
-      <ul class="list-group list-group-flush">
+      <ul class="list-group list-group-flush" v-if="getListPages.length > 0">
         <li class="list-group-item" v-for="page in getListPages">
           <a href="#" @click.prevent="openPage(page)">{{ page }}</a>
         </li>
       </ul>
+      <div v-else><p>Нет файлов для отображения</p></div>
     </template>
   </BaseModal>
 

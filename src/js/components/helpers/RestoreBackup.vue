@@ -1,9 +1,9 @@
 <template>
-  <button class="btn btnGreen btnSm" @click="loadListBackups">Восстановить из архива</button>
+<!--  <button class="btn btnGreen btnSm" @click="loadListBackups">Восстановить из архива</button>-->
 
   <BaseModal title="Восстановить из архива" v-if="showBackup" @close="close">
     <template v-slot:body>
-      <ul class="list-group list-group-flush">
+      <ul class="list-group list-group-flush" v-if="getBackupList">
         <li class="list-group-item" v-for="item in getBackupList">
           <a href="#" @click.prevent="restorePage(item)"><span class="color-green">Восстановить</span> {{ item.page }}</a>
           &nbsp;
@@ -12,6 +12,7 @@
           <small>{{item.time}}</small>
         </li>
       </ul>
+      <div v-else><p>Нет файлов для отображения</p></div>
     </template>
   </BaseModal>
 
@@ -28,34 +29,6 @@ export default {
   data(){
     return {
       showBackup: false,
-      listPages: [
-        { "page": "index.html", "file": "/6809cc7515650.html", "time": "08:30:29 24-04-2025" },
-        {
-          "page": "index.html",
-          "file": "/6808b701e0e5b.html",
-          "time": "12:46:41 23-04-2025"
-        },
-        {
-          "page": "index.html",
-          "file": "/6808b70d41406.html",
-          "time": "12:46:53 23-04-2025"
-        },
-        {
-          "page": "politics.html",
-          "file": "/6808b86f22873.html",
-          "time": "12:52:47 23-04-2025"
-        },
-        {
-          "page": "politics.html",
-          "file": "\/6808b88550a4f.html",
-          "time": "12:53:09 23-04-2025"
-        },
-        {
-          "page": "index.html",
-          "file": "/6808c1d557165.html",
-          "time": "13:32:53 23-04-2025"
-        },
-      ]
     }
   },
   methods:{
@@ -101,7 +74,7 @@ export default {
         }
       };
 
-      let filtered = {}
+      let filtered = false
       if ('page' in params){
         if (isValidJSON(pages)){
           let obj = JSON.parse(pages)

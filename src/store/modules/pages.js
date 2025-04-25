@@ -20,6 +20,30 @@ export default {
         },
     },
     actions:{
+        saveMeta(context, meta){
+            const settings = context.getters.getSettings
+            const url = settings.home_url + settings.path_api + 'page@saveMeta'
+            context.commit('setLoading', true)
+            console.log('Отправляем на сервер meta', meta)
+
+            return this.axios({
+                method: 'post',
+                url: url,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                data: {
+                    meta,
+                },
+            })
+                .then((res) => {
+                    console.log('Сервер ответил: meta', res.data)
+                }, (res) => {
+                    console.log(url)
+                    console.log(res.data)
+                })
+                .finally(()=>{
+                    context.commit('setLoading', false)
+                });
+        },
         setLoading(context, payload){
             context.commit('setLoading', payload)
         },
@@ -47,7 +71,7 @@ export default {
                 url: url,
             })
                 .then((response) => {
-                    console.log('Сервер ответил', response.data)
+                    // console.log('Сервер ответил', response.data)
                     context.commit('setBackupList', response.data)
                 });
         },
@@ -138,7 +162,7 @@ export default {
                 },
             })
                 .then((res) => {
-                    console.log('Сервер ответил:', res.data)
+                    // console.log('Сервер ответил:', res.data)
                 }, (res) => {
                     console.log(url)
                     console.log(res.data)
