@@ -22,7 +22,7 @@ export default {
     actions:{
         saveMeta(context, meta){
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'page@saveMeta'
+            const url = settings.home_url + settings + '/admin/api/page@saveMeta'
             context.commit('setLoading', true)
             console.log('Отправляем на сервер meta', meta)
 
@@ -52,7 +52,7 @@ export default {
         },
         getListPages(context) {
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'page@index'
+            const url = settings.home_url + settings + '/admin/api/page@index'
 
             return this.axios({
                 method: 'get',
@@ -64,7 +64,7 @@ export default {
         },
         getBackup(context) {
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'backup@index'
+            const url = settings.home_url + settings + '/admin/api/backup@index'
 
             return this.axios({
                 method: 'get',
@@ -77,7 +77,7 @@ export default {
         },
         normalizeLinks(context, page){
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'page@normalizeLinks'
+            const url = settings.home_url + settings + '/admin/api/page@normalizeLinks'
             context.commit('setLoading', true)
 
             if (page) {
@@ -100,7 +100,7 @@ export default {
         },
         saveNodesFromPage(context, nodes){
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'page@saveNodesFromPage'
+            const url = settings.home_url + settings + '/admin/api/page@saveNodesFromPage'
             context.commit('setLoading', true)
             // console.log('Отправляем на сервер', nodes)
 
@@ -124,7 +124,7 @@ export default {
         },
         restorePage(context, item){
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'backup@restore'
+            const url = settings.home_url + settings + '/admin/api/backup@restore'
             context.commit('setLoading', true)
             console.log('Отправляем на сервер', item)
 
@@ -149,7 +149,7 @@ export default {
         },
         deleteBackupPage(context, item){
             const settings = context.getters.getSettings
-            const url = settings.home_url + settings.path_api + 'backup@delete'
+            const url = settings.home_url + settings + '/admin/api/backup@delete'
             context.commit('setLoading', true)
             console.log('Отправляем на сервер', item)
 
