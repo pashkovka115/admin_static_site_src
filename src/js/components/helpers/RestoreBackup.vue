@@ -3,7 +3,7 @@
 
   <BaseModal title="Восстановить из архива" v-if="showBackup" @close="close">
     <template v-slot:body>
-      <ul class="list-group list-group-flush" v-if="getBackupList">
+      <ul class="list-group list-group-flush" v-if="getBackupList" style="overflow: scroll; max-height: 400px">
         <li class="list-group-item" v-for="item in getBackupList">
           <a href="#" @click.prevent="restorePage(item)"><span class="color-green">Восстановить</span> {{ item.page }}</a>
           &nbsp;

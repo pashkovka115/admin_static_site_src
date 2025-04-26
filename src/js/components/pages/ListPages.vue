@@ -5,7 +5,7 @@
 
   <BaseModal title="Список файлов для редактирования" v-show="showListPages" @close="showListPages = false">
     <template v-slot:body>
-      <ul class="list-group list-group-flush" v-if="getListPages.length > 0">
+      <ul class="list-group list-group-flush" v-if="getListPages.length > 0" style="overflow: scroll; max-height: 400px">
         <li class="list-group-item" v-for="page in getListPages">
           <a href="#" @click.prevent="openPage(page)">{{ page }}</a>
         </li>
